@@ -1,0 +1,142 @@
+---
+
+# Python HID库安装与环境配置教程
+
+## 一、背景说明
+
+Python 操作 USB HID 设备需要用到 HID 库。直接 `pip install hid` 虽然能安装，但常常无法正常使用，报错缺少底层动态库。正确做法是使用 `hidapi` 库。
+
+---
+
+## 二、安装步骤
+
+### 1. 卸载错误的 hid 包（如已安装）
+
+```cmd
+pip uninstall hid
+```
+
+---
+
+### 2. 安装 hidapi（推荐）
+
+```cmd
+pip install hidapi
+```
+
+> **说明**：`hidapi` 是 Python 的 HID 接口库，自动适配 Windows/Linux/Mac，无需手动下载 DLL 或 SO 文件。
+
+---
+
+### 3. 检查安装结果
+
+```cmd
+pip show hidapi
+```
+确认 `Location` 路径与你的 Python 环境一致。
+
+---
+
+### 4. 测试导入
+
+新建 test.py，内容如下：
+
+```python
+import hid
+print(hid.__file__)
+```
+
+命令行运行：
+
+```cmd
+python test.py
+```
+
+如无报错，说明安装成功。
+
+---
+
+## 三、常见问题与解决
+
+### 1. ImportError: Unable to load any of the following libraries...
+
+- 原因：缺少底层动态库或环境不匹配。
+- 解决：只安装 `hidapi`，不要安装 `hid` 包。确保 Python 和 pip 指向同一环境。
+
+### 2. 多 Python 版本冲突
+
+- 检查 pip 和 python 路径是否一致：
+  ```cmd
+  where python
+  where pip
+  ```
+
+### 3. 虚拟环境推荐
+
+- 创建虚拟环境（如 usb）：
+  ```cmd
+  python -m venv usb
+  usb\Scripts\activate
+  pip install hidapi
+  ```
+
+---
+
+## 四、源码安装（如需开发或自定义）
+
+1. 克隆源码：
+   ```cmd
+   git clone https://github.com/trezor/cython-hidapi.git
+   cd cython-hidapi
+   ```
+
+2. 初始化子模块：
+   ```cmd
+   git submodule update --init
+   ```
+
+3. 安装编译工具（Windows需安装 [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)）。
+
+4. 安装 Cython：
+   ```cmd
+   pip install cython
+   ```
+
+5. 编译并安装：
+   ```cmd
+   python setup.py build
+   python setup.py install
+   ```
+
+6. 或开发模式安装：
+   ```cmd
+   pip install -e .
+   ```
+
+---
+
+## 五、环境变量与模块搜索路径
+
+- 永久添加自定义模块路径：
+  - 设置环境变量 `PYTHONPATH`
+  - 或在 `site-packages` 下新建 `.pth` 文件，内容为你的源码路径
+
+---
+
+## 六、参考链接
+
+- [hidapi 官方文档](https://github.com/libusb/hidapi)
+- [cython-hidapi 项目](https://github.com/trezor/cython-hidapi)
+- [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
+
+---
+
+## 七、总结
+
+- **只安装 hidapi，不要安装 hid 包。**
+- 推荐使用虚拟环境，避免环境冲突。
+- 遇到库加载失败，优先检查 Python 环境和包安装路径。
+
+---
+
+如有其他 HID 调试或开发问题，可继续提问！

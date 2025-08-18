@@ -1,0 +1,5 @@
+hid
+numpy
+PySide6
+hidapi
+cython
