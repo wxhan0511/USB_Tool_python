@@ -5,13 +5,17 @@ sys.path.append(r'.\cython-hidapi')
 import hid
 from PySide6.QtCore import QObject, Signal
 
+def list_devices():
+    for d in hid.enumerate():
+        print(f"VID: {hex(d['vendor_id'])}, PID: {hex(d['product_id'])}, Path: {d['path']}")
+
 class USBToolCore(QObject):
     send_data = Signal(list)
     def __init__(self):
         super().__init__()
         self.dev = hid.device()
-        self.vid = 0xc251
-        self.pid = 0x3505
+        self.vid = 0x0483
+        self.pid = 0x5740
         self.write_msg = queue.Queue()
         self.dev_status = False
 
@@ -41,6 +45,9 @@ class USBToolCore(QObject):
 
     def run(self):
         print("USB tool thread start")
+        if not self.dev_status:
+            print("Device not opened, exiting thread.")
+            return
         while self.dev_status:
             try:
                 msg = self.write_msg.get(timeout=1)
@@ -49,3 +56,10 @@ class USBToolCore(QObject):
             except queue.Empty:
                 pass
         print("USB tool thread stop")
+ # ...existing code...
+
+if __name__ == "__main__":
+    list_devices()
+    core = USBToolCore()
+    core.open_device()
+    core.run()       
