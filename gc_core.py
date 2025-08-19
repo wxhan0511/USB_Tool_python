@@ -15,7 +15,7 @@ class USBToolCore(QObject):
         super().__init__()
         self.dev = hid.device()
         self.vid = 0x0483
-        self.pid = 0x5740
+        self.pid = 0x5750
         self.write_msg = queue.Queue()
         self.dev_status = False
 
