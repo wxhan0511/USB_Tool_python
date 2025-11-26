@@ -1,0 +1,6 @@
+hid
+numpy
+PySide6
+hidapi
+cython
+pyserial-3.5
